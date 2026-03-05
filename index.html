@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PaLab - Professional Color System Architect">
+    <meta name="theme-color" content="#00c26e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaLab">
+
+    <title>PaLab — Color System Architect</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <!-- Header is preserved exactly as original -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span></span> PaLab.
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <!-- NEW: PWA Install Button -->
+                <button id="installBtn" class="btn btn-outline" aria-label="Install App" title="Install as App">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Install
+                </button>
+                <button id="themeToggle" class="btn-icon" aria-label="Toggle Theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===================== HERO ===================== -->
+        <section class="container hero-section">
+            <div class="hero-content">
+                <h1>Color System Architect</h1>
+                <p class="text-muted">Generate consistent, harmonious color palettes for modern interfaces. Balanced. Structured. Professional.</p>
+            </div>
+
+            <div class="controls-bar">
+                <select id="algoSelect" class="select-input" aria-label="Color algorithm">
+                    <option value="random">Random</option>
+                    <option value="analogous">Analogous Harmony</option>
+                    <option value="monochromatic">Monochromatic</option>
+                    <option value="complementary">Complementary</option>
+                    <option value="triadic">Triadic</option>
+                    <option value="pastel">Soft Pastel</option>
+                    <option value="vibrant">Vibrant Pop</option>
+                    <option value="darkmode">Dark Interface</option>
+                </select>
+
+                <button id="generateBtn" class="btn btn-primary">
+                    Generate
+                    <span style="opacity: 0.6; font-size: 0.8em; margin-left: 4px;">[Space]</span>
+                </button>
+
+                <button id="saveBtn" class="btn btn-outline" title="Save Palette">
+                    Save
+                </button>
+
+                <button id="exportBtn" class="btn btn-outline" title="Export as PNG">
+                    Export PNG
+                </button>
+
+                <!-- NEW: Copy CSS Variables -->
+                <button id="copyCSSBtn" class="btn btn-outline" title="Copy as CSS Variables">
+                    Copy CSS
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Keyboard hint -->
+            <p class="text-muted" style="font-size:0.8rem; margin-top:12px; opacity:0.6;">
+                Press <kbd style="font-family:monospace; background:var(--glass-panel); border:1px solid var(--glass-border); border-radius:4px; padding:1px 6px;">Space</kbd> to generate · 
+                <kbd style="font-family:monospace; background:var(--glass-panel); border:1px solid var(--glass-border); border-radius:4px; padding:1px 6px;">Ctrl+Z</kbd> to undo
+            </p>
+        </section>
+
+        <!-- ===================== PALETTE ===================== -->
+        <section class="container palette-section">
+            <div id="paletteContainer" class="palette-container" role="list" aria-label="Color palette">
+                <!-- Color Strips injected via JS -->
+            </div>
+        </section>
+
+        <!-- ===================== WCAG PANEL ===================== -->
+        <!-- NEW: Accessibility contrast checker -->
+        <section class="container" style="margin-bottom: var(--space-5);">
+            <h2>Accessibility — WCAG Contrast</h2>
+            <div id="wcagPanel" class="wcag-panel">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- ===================== EXTRACT + SAVED ===================== -->
+        <div class="container grid-layout">
+
+            <!-- Extract Section -->
+            <section>
+                <h2>Extract from Image</h2>
+                <div class="card">
+                    <div class="upload-zone" id="dropZone">
+                        <input type="file" id="imgInput" 
+                               style="position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer;" 
+                               accept="image/*"
+                               aria-label="Upload image to extract colors">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-muted); margin-bottom:8px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="text-muted">Drop image here or click to upload</p>
+                        <p class="text-muted" style="font-size:0.75rem; margin-top:4px; opacity:0.6;">Supports JPG, PNG, WebP</p>
+                    </div>
+                    <div class="preview-area">
+                        <img id="imgPreview" class="preview-img" alt="Uploaded image preview">
+                        <div id="extractedColors" class="extracted-row"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Saved Palettes -->
+            <section>
+                <h2>Saved Palettes</h2>
+                <div class="card" style="padding: var(--space-2);">
+                    <div id="savedList" class="saved-list">
+                        <div class="text-muted" style="padding: var(--space-2); text-align: center;">No saved palettes yet.</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 PaLab. Built for Design Engineers.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.7;">
+                Created by 
+                <a href="https://qnest.vercel.app" target="_blank" rel="noopener noreferrer" class="qnest-link">
+                    QNest
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-left:2px; margin-bottom:1px;">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Utilities -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Action Successful</div>
+    <canvas id="exportCanvas" style="display:none;" aria-hidden="true"></canvas>
+
+    <!-- App Script (deferred for performance) -->
+    <script src="app.js" defer></script>
+
+</body>
+</html>
