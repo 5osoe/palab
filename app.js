@@ -1,33 +1,19 @@
-/* =========================================
-   PALAB — COLOR SYSTEM ARCHITECT
-   app.js v2.0
-   Features: Generate, Lock, Copy, Save, Export, Extract,
-             Copy CSS Vars, WCAG Contrast, Ctrl+Z History
-   ========================================= */
-
 'use strict';
 
-/* =========================================
-   STATE
-   ========================================= */
 const state = {
     colors: [],
     locked: [false, false, false, false, false],
     saved: [],
-    history: [],          // NEW: undo stack
+    history: [],          
     maxHistory: 20
 };
 
-// Load saved palettes from localStorage
 try {
     state.saved = JSON.parse(localStorage.getItem('palab_v4_saved')) || [];
 } catch(e) {
     state.saved = [];
 }
 
-/* =========================================
-   DOM REFERENCES
-   ========================================= */
 const DOM = {
     palette:      document.getElementById('paletteContainer'),
     algo:         document.getElementById('algoSelect'),
@@ -40,9 +26,6 @@ const DOM = {
     installBtn:   document.getElementById('installBtn'),
 };
 
-/* =========================================
-   ICONS (SVG)
-   ========================================= */
 const Icons = {
     locked: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18 11V7C18 3.68629 15.3137 1 12 1C8.68629 1 6 3.68629 6 7V11H4C2.89543 11 2 11.8954 2 13V20C2 21.1046 2.89543 22 4 22H20C21.1046 22 22 21.1046 22 20V13C22 11.8954 21.1046 11 20 11H18ZM16 11H8V7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7V11Z"/>
@@ -53,9 +36,6 @@ const Icons = {
     </svg>`
 };
 
-/* =========================================
-   UTILS
-   ========================================= */
 const Utils = {
     random: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,
 
@@ -83,7 +63,7 @@ const Utils = {
         return yiq >= 128 ? '#18181b' : '#ffffff';
     },
 
-    // NEW: Calculate relative luminance for WCAG
+    
     relativeLuminance(hex) {
         const { r, g, b } = Utils.hexToRgb(hex);
         const toLinear = c => {
@@ -93,7 +73,7 @@ const Utils = {
         return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
     },
 
-    // NEW: Calculate contrast ratio between two colors
+    
     contrastRatio(hex1, hex2) {
         const l1 = Utils.relativeLuminance(hex1);
         const l2 = Utils.relativeLuminance(hex2);
@@ -109,9 +89,6 @@ const Utils = {
     }
 };
 
-/* =========================================
-   ALGORITHMS
-   ========================================= */
 const Algos = {
     random:         ()      => ({ h: Utils.random(0, 360), s: Utils.random(20, 90), l: Utils.random(20, 80) }),
     monochromatic:  (h, i)  => ({ h, s: Utils.random(50, 90), l: 15 + (i * 15) }),
@@ -128,11 +105,8 @@ const Algos = {
     }
 };
 
-/* =========================================
-   CORE LOGIC
-   ========================================= */
 function generate() {
-    // Push current to history before generating
+    
     if (state.colors.length > 0) {
         state.history.push({
             colors: [...state.colors],
@@ -163,7 +137,6 @@ function generate() {
     renderWCAG();
 }
 
-// NEW: Undo last generation
 function undo() {
     if (state.history.length === 0) {
         Utils.showToast('No history to undo');
@@ -177,9 +150,6 @@ function undo() {
     Utils.showToast('↩ Undone');
 }
 
-/* =========================================
-   RENDERING
-   ========================================= */
 function renderFull() {
     const fragment = document.createDocumentFragment();
 
@@ -192,7 +162,7 @@ function renderFull() {
         const textColor = Utils.getContrastYIQ(c.hex);
         const lockIcon  = state.locked[idx] ? Icons.locked : Icons.unlocked;
 
-        // Contrast vs white and black for the badge
+        
         const vsWhite = Utils.contrastRatio(c.hex, '#ffffff');
         const vsBlack = Utils.contrastRatio(c.hex, '#000000');
         const bestContrast = Math.max(parseFloat(vsWhite), parseFloat(vsBlack));
@@ -223,7 +193,6 @@ function renderFull() {
     DOM.palette.appendChild(fragment);
 }
 
-// NEW: Render WCAG contrast panel
 function renderWCAG() {
     if (!DOM.wcagPanel) return;
     DOM.wcagPanel.innerHTML = '';
@@ -253,9 +222,6 @@ function renderWCAG() {
     DOM.wcagPanel.appendChild(frag);
 }
 
-/* =========================================
-   APP INTERACTIONS
-   ========================================= */
 const app = {
     toggleLock(idx) {
         state.locked[idx] = !state.locked[idx];
@@ -274,7 +240,7 @@ const app = {
 
     copy(hex) {
         navigator.clipboard.writeText(hex).catch(() => {
-            // Fallback for older browsers
+            
             const ta = document.createElement('textarea');
             ta.value = hex;
             document.body.appendChild(ta);
@@ -285,10 +251,10 @@ const app = {
         Utils.showToast(`Copied ${hex}`);
     },
 
-    // NEW: Copy all colors as CSS custom properties
+    
     copyCSSVars() {
         const vars = state.colors.map((c, i) =>
-            `  --color-${i + 1}: ${c.hex}; /* HSL: ${c.h}° ${c.s}% ${c.l}% */`
+            `  --color-${i + 1}: ${c.hex}; `
         ).join('\n');
         const css = `:root {\n${vars}\n}`;
 
@@ -311,7 +277,7 @@ const app = {
         try {
             localStorage.setItem('palab_v4_saved', JSON.stringify(state.saved));
         } catch(e) {
-            // Storage full or unavailable
+            
         }
         app.renderSaved();
         Utils.showToast('Palette Saved ✓');
@@ -379,7 +345,7 @@ const app = {
             ctx.fillText(`${c.h}° ${c.s}% ${c.l}%`, i * w + w / 2, 738);
         });
 
-        // Watermark
+        
         ctx.fillStyle = 'rgba(255,255,255,0.3)';
         ctx.font = 'bold 20px sans-serif';
         ctx.textAlign = 'right';
@@ -393,9 +359,6 @@ const app = {
     }
 };
 
-/* =========================================
-   IMAGE EXTRACTION
-   ========================================= */
 function extractColorsFromImage(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -405,12 +368,12 @@ function extractColorsFromImage(file) {
         DOM.imgPreview.onload = () => {
             const cvs = document.createElement('canvas');
             const ctx = cvs.getContext('2d');
-            // Larger sample for better accuracy
+            
             cvs.width = 150; cvs.height = 150;
             ctx.drawImage(DOM.imgPreview, 0, 0, 150, 150);
             const data = ctx.getImageData(0, 0, 150, 150).data;
 
-            // Quantize colors into buckets for better sampling
+            
             const buckets = {};
             for (let i = 0; i < data.length; i += 16) {
                 const r = Math.round(data[i]     / 32) * 32;
@@ -420,7 +383,7 @@ function extractColorsFromImage(file) {
                 buckets[key] = (buckets[key] || 0) + 1;
             }
 
-            // Sort by frequency and take top 5
+            
             const sorted = Object.entries(buckets)
                 .sort((a, b) => b[1] - a[1])
                 .slice(0, 5)
@@ -445,11 +408,6 @@ function extractColorsFromImage(file) {
     reader.readAsDataURL(file);
 }
 
-/* =========================================
-   EVENTS
-   ========================================= */
-
-// Palette click: lock or copy
 DOM.palette.addEventListener('click', (e) => {
     const btn   = e.target.closest('.action-btn');
     const strip = e.target.closest('.color-strip');
@@ -459,10 +417,8 @@ DOM.palette.addEventListener('click', (e) => {
     else     app.copy(state.colors[idx].hex);
 });
 
-// Image upload
 DOM.imgInput.addEventListener('change', (e) => extractColorsFromImage(e.target.files[0]));
 
-// Drag & Drop on upload zone
 const dropZone = document.getElementById('dropZone');
 dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
 dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
@@ -472,13 +428,11 @@ dropZone.addEventListener('drop', (e) => {
     extractColorsFromImage(e.dataTransfer.files[0]);
 });
 
-// Buttons
 document.getElementById('generateBtn').addEventListener('click', generate);
 document.getElementById('saveBtn').addEventListener('click', app.save);
 document.getElementById('exportBtn').addEventListener('click', app.export);
 document.getElementById('copyCSSBtn').addEventListener('click', app.copyCSSVars);
 
-// Theme toggle
 document.getElementById('themeToggle').addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
@@ -486,25 +440,21 @@ document.getElementById('themeToggle').addEventListener('click', () => {
     try { localStorage.setItem('palab_theme', next); } catch(e) {}
 });
 
-// Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
-    // Ignore if typing in an input/select
+    
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
 
     if (e.code === 'Space') {
         e.preventDefault();
         generate();
     }
-    // Ctrl+Z / Cmd+Z = undo
+    
     if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
         e.preventDefault();
         undo();
     }
 });
 
-/* =========================================
-   PWA — INSTALL PROMPT
-   ========================================= */
 let deferredInstallPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -526,11 +476,8 @@ if (DOM.installBtn) {
     });
 }
 
-/* =========================================
-   INIT
-   ========================================= */
 (function init() {
-    // Restore theme preference
+    
     try {
         const savedTheme = localStorage.getItem('palab_theme');
         if (savedTheme) {
@@ -543,10 +490,10 @@ if (DOM.installBtn) {
     generate();
     app.renderSaved();
 
-    // Register Service Worker
+    
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(() => {
-            // SW registration failed (e.g. file:// protocol), silently ignore
+            
         });
     }
 })();

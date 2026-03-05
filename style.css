@@ -1,13 +1,5 @@
-/* =========================================
-   PALAB — COLOR SYSTEM ARCHITECT
-   style.css v2.0
-   ========================================= */
-
-/* =========================================
-   1. CG DESIGN SYSTEM TOKENS
-   ========================================= */
 :root {
-    /* Spacing & Layout */
+    
     --space-1: 8px;
     --space-2: 16px;
     --space-3: 24px;
@@ -17,44 +9,40 @@
     --container-width: 1100px;
     --header-height: 70px;
     
-    /* Shapes */
+    
     --radius-sm: 6px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-pill: 100px;
 
-    /* Typography */
+    
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
-    /* =========================================
-       CG LIGHT THEME — Clean . Neutral . Sharp
-       ========================================= */
+    
     --bg-body: linear-gradient(to bottom, #f5f6f8 0%, #e9edf2 100%);
     
-    /* Glass */
+    
     --glass-panel: rgba(255, 255, 255, 0.6);
     --glass-border: rgba(255, 255, 255, 0.7);
     --glass-blur: 25px;
     --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
-    /* Colors */
+    
     --text-main: #18181b;
     --text-muted: #71717a;
     
-    /* Single Accent (Emerald Green) */
+    
     --accent: #00c26e;
     --accent-fg: #ffffff;
     --accent-glow: 0 4px 15px rgba(0, 194, 110, 0.25);
     
-    /* Inputs */
+    
     --input-bg: rgba(255, 255, 255, 0.5);
 }
 
 [data-theme="dark"] {
-    /* =========================================
-       CG DARK THEME — Pure Black . One Accent
-       ========================================= */
+    
     --bg-body: radial-gradient(circle at 15% 20%, rgba(0, 194, 110, 0.12), transparent 40%), #000000;
     
     --glass-panel: rgba(255, 255, 255, 0.035);
@@ -72,9 +60,6 @@
     --input-bg: rgba(0, 0, 0, 0.3);
 }
 
-/* =========================================
-   2. RESET & BASE
-   ========================================= */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 body {
@@ -98,10 +83,6 @@ a { text-decoration: none; color: inherit; }
     width: 100%;
 }
 
-/* =========================================
-   3. UI COMPONENTS
-   ========================================= */
-
 h1 { 
     font-size: 2.75rem; 
     font-weight: 700; 
@@ -123,7 +104,6 @@ h2 {
 .text-muted { color: var(--text-muted); font-size: 1rem; font-weight: 400; }
 .font-mono { font-family: var(--font-mono); }
 
-/* Buttons */
 .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
     height: 44px; padding: 0 var(--space-4);
@@ -164,7 +144,6 @@ h2 {
 }
 .btn-icon:hover { background: var(--glass-panel); }
 
-/* Select Input */
 .select-input {
     height: 44px; padding: 0 var(--space-4) 0 var(--space-2);
     border: 1px solid var(--glass-border);
@@ -185,7 +164,6 @@ h2 {
     background-color: var(--glass-panel);
 }
 
-/* Card */
 .card {
     background: var(--glass-panel);
     backdrop-filter: blur(var(--glass-blur));
@@ -196,11 +174,6 @@ h2 {
     box-shadow: var(--glass-shadow);
 }
 
-/* =========================================
-   4. LAYOUT
-   ========================================= */
-
-/* Header */
 header {
     height: var(--header-height);
     display: flex; align-items: center;
@@ -221,14 +194,12 @@ header {
     border-radius: 50%; box-shadow: 0 0 10px var(--accent);
 }
 
-/* Hero */
 .hero-section {
     padding: var(--space-6) 0 var(--space-5);
     text-align: center;
 }
 .hero-content { max-width: 600px; margin: 0 auto var(--space-5); }
 
-/* Controls Bar */
 .controls-bar {
     display: inline-flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap;
     padding: var(--space-2);
@@ -239,7 +210,6 @@ header {
     border-radius: var(--radius-md);
 }
 
-/* Main Palette */
 .palette-section { margin-bottom: var(--space-6); }
 
 .palette-container {
@@ -288,7 +258,6 @@ header {
 }
 .hsl-code { font-size: 0.75rem; opacity: 0.8; font-weight: 500; font-family: var(--font-mono); }
 
-/* NEW: Contrast badge on each strip */
 .contrast-badge {
     font-size: 0.65rem;
     font-weight: 700;
@@ -337,7 +306,6 @@ header {
 }
 .color-strip.is-locked .lock-indicator { opacity: 1; }
 
-/* Grid & Secondary */
 .grid-layout {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: var(--space-5);
@@ -345,7 +313,6 @@ header {
     align-items: start;
 }
 
-/* Upload Zone */
 .upload-zone {
     border: 1px dashed var(--glass-border);
     border-radius: var(--radius-md);
@@ -367,7 +334,6 @@ header {
 .extracted-swatch { flex: 1; cursor: pointer; transition: opacity 0.2s; }
 .extracted-swatch:hover { opacity: 0.9; }
 
-/* Saved List */
 .saved-list {
     display: grid; grid-template-columns: 1fr; gap: var(--space-2);
     max-height: 400px; overflow-y: auto;
@@ -397,7 +363,6 @@ header {
 .saved-item:hover .delete-btn { opacity: 1; }
 .delete-btn:hover { color: #ef4444; }
 
-/* Toast */
 .toast {
     position: fixed; bottom: var(--space-5); left: 50%; 
     transform: translateX(-50%) translateY(20px);
@@ -411,18 +376,12 @@ header {
 }
 .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* Footer */
 footer {
     text-align: center; padding: var(--space-5) 0;
     color: var(--text-muted); font-size: 0.875rem;
     border-top: 1px solid var(--glass-border);
 }
 
-/* =========================================
-   5. NEW FEATURES STYLES
-   ========================================= */
-
-/* Undo history indicator */
 .undo-hint {
     font-size: 0.75rem;
     color: var(--text-muted);
@@ -431,14 +390,12 @@ footer {
     margin-left: 4px;
 }
 
-/* Copy CSS Variables button row */
 .copy-css-row {
     display: flex;
     justify-content: center;
     margin-top: var(--space-3);
 }
 
-/* WCAG info panel */
 .wcag-panel {
     margin-top: var(--space-3);
     display: grid;
@@ -463,17 +420,12 @@ footer {
 .wcag-fail { color: #ef4444; }
 .wcag-aa { font-weight: 700; }
 
-/* Install PWA button */
 #installBtn {
     display: none;
 }
 #installBtn.visible {
     display: inline-flex;
 }
-
-/* =========================================
-   6. CG PREMIUM REFINEMENTS (DARK)
-   ========================================= */
 
 [data-theme="dark"] body {
     background:
@@ -554,10 +506,6 @@ footer {
     transform: translateY(-2px);
 }
 
-/* =========================================
-   7. CG LIGHT POLISH
-   ========================================= */
-
 [data-theme="light"] .card,
 [data-theme="light"] .controls-bar,
 [data-theme="light"] header,
@@ -573,7 +521,6 @@ footer {
     box-shadow: 0 15px 40px rgba(0,0,0,0.08);
 }
 
-/* Footer QNest link */
 .qnest-link {
     color: var(--accent);
     font-weight: 600;
@@ -588,9 +535,6 @@ footer {
     opacity: 0.85;
 }
 
-/* =========================================
-   8. RESPONSIVE
-   ========================================= */
 @media (max-width: 768px) {
     .hero-section { padding: var(--space-5) 0; }
     h1 { font-size: 2rem; }
